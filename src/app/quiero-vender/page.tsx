@@ -240,6 +240,28 @@ function Step3({ onBack, estimate, step1, step2 }: {
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* Estimación en la parte superior del paso 3 */}
+      <div style={{ background: 'var(--bg-2)', border: '1px solid var(--color-hairline)', padding: '24px 28px', marginBottom: 32 }}>
+        <div className="kicker" style={{ marginBottom: 12 }}>Tu estimación preliminar</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--color-body)', marginBottom: 4, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Rango USD</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}>
+              {fmt(estimate.rangeMin)} – {fmt(estimate.rangeMax)}
+            </div>
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--color-body)', marginBottom: 4, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Estimado MXN</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}>
+              {fmt(estimate.midMXN)}
+            </div>
+          </div>
+        </div>
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginTop: 12 }}>
+          Completa tus datos para recibir el reporte detallado con comparables reales.
+        </p>
+      </div>
+
       <div style={{ marginBottom: 28 }}>
         <label className="lab">Nombre</label>
         <input className="field-line" required value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} />
@@ -258,7 +280,7 @@ function Step3({ onBack, estimate, step1, step2 }: {
       <div style={{ display: 'flex', gap: 12 }}>
         <button type="button" className="btn ghost" onClick={onBack}>← Atrás</button>
         <button className="btn lg" type="submit" disabled={loading} style={{ flex: 1, justifyContent: 'center', opacity: loading ? 0.6 : 1 }}>
-          {loading ? 'Enviando…' : 'Recibir reporte'} {!loading && <span className="arrow">→</span>}
+          {loading ? 'Enviando…' : 'Recibir reporte completo'} {!loading && <span className="arrow">→</span>}
         </button>
       </div>
     </form>
@@ -316,12 +338,9 @@ export default function QuieroVenderPage() {
             {/* Left: info */}
             <div style={{ position: 'sticky', top: 100 }}>
               <div className="kicker">Valuación instantánea</div>
-              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 24 }}>
+              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 0 }}>
                 ¿Cuánto vale<br /><em>tu propiedad hoy?</em>
               </h2>
-              <p className="body">
-                Tres pasos. Estimación inmediata basada en comparables reales del poniente de CDMX. Sol revisa los datos y te prepara un análisis personalizado.
-              </p>
               <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 0 }}>
                 {steps.map(s => (
                   <div key={s.n} style={{ display: 'flex', gap: 20, alignItems: 'flex-start', padding: '18px 0', borderTop: '1px solid var(--color-hairline)' }}>
