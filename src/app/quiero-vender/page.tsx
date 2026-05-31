@@ -134,35 +134,18 @@ function Step2({ data, onChange, onNext, onBack, estimate }: {
       </div>
 
       <div style={{ marginBottom: 40 }}>
-        <label className="lab">Año de construcción · {data.anio}</label>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <label className="lab">Año de construcción · {data.anio}</label>
+          <span style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--color-body)', fontWeight: 600 }}>
+            {2026 - data.anio} {2026 - data.anio === 1 ? 'año' : 'años'} de antigüedad
+          </span>
+        </div>
         <input type="range" min={1970} max={2025} value={data.anio}
           onChange={e => onChange('anio', Number(e.target.value))}
           style={{ width: '100%', marginTop: 12 }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginTop: 4 }}>
           <span>1970</span><span>2025</span>
         </div>
-      </div>
-
-      {/* Estimate preview */}
-      <div style={{ background: 'var(--bg-2)', border: '1px solid var(--color-hairline)', padding: '28px 32px', marginBottom: 32 }}>
-        <div className="kicker" style={{ marginBottom: 16 }}>Estimación preliminar</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
-          <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginBottom: 4 }}>RANGO ESTIMADO USD</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 400 }}>
-              {fmt(estimate.rangeMin)} – {fmt(estimate.rangeMax)}
-            </div>
-          </div>
-          <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginBottom: 4 }}>ESTIMADO MXN (×18.5)</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 400 }}>
-              {fmt(estimate.midMXN)}
-            </div>
-          </div>
-        </div>
-        <p style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--color-body)', marginTop: 16 }}>
-          Estimación referencial basada en comparables de la zona. Sol revisará los datos y preparará un reporte detallado.
-        </p>
       </div>
 
       <div style={{ display: 'flex', gap: 12 }}>
@@ -336,12 +319,13 @@ export default function QuieroVenderPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 'clamp(40px, 6vw, 96px)', alignItems: 'start' }} className="grid-2">
 
             {/* Left: info */}
-            <div style={{ position: 'sticky', top: 100 }}>
+            <div>
+              <div style={{ position: 'sticky', top: 100 }}>
               <div className="kicker">Valuación instantánea</div>
-              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 40 }}>
+              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 48 }}>
                 ¿Cuánto vale<br /><em>tu propiedad hoy?</em>
               </h2>
-              <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 0 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
                 {steps.map(s => (
                   <div key={s.n} style={{ display: 'flex', gap: 20, alignItems: 'flex-start', padding: '18px 0', borderTop: '1px solid var(--color-hairline)' }}>
                     <div style={{
@@ -358,6 +342,7 @@ export default function QuieroVenderPage() {
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
 
