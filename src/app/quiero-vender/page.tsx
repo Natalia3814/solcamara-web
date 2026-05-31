@@ -317,8 +317,8 @@ export default function QuieroVenderPage() {
       <section style={{ padding: 'clamp(64px, 8vw, 120px) 0' }}>
         <div className="page wrap">
 
-          {/* Title — full width, ABOVE the grid */}
-          <div style={{ marginBottom: 56 }}>
+          {/* Title — full width, ABOVE the grid, with generous bottom space */}
+          <div style={{ marginBottom: 96 }}>
             <div className="kicker">Valuación instantánea</div>
             <h2 className="h-1" style={{ marginTop: 20, marginBottom: 0 }}>
               ¿Cuánto vale<br /><em>tu propiedad hoy?</em>
@@ -327,9 +327,9 @@ export default function QuieroVenderPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 'clamp(40px, 6vw, 96px)', alignItems: 'start' }} className="grid-2">
 
-            {/* Left: steps only (sticky, no title competing) */}
+            {/* Left: steps only — padding top matches wizard panel so they start at the same level */}
             <div style={{ position: 'sticky', top: 100 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, paddingTop: 'clamp(24px, 4vw, 48px)' }}>
                 {steps.map(s => (
                   <div key={s.n} style={{ display: 'flex', gap: 20, alignItems: 'flex-start', padding: '18px 0', borderTop: '1px solid var(--color-hairline)' }}>
                     <div style={{
