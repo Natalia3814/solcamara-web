@@ -338,7 +338,7 @@ export default function QuieroVenderPage() {
             {/* Left: info */}
             <div style={{ position: 'sticky', top: 100 }}>
               <div className="kicker">Valuación instantánea</div>
-              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 0 }}>
+              <h2 className="h-1" style={{ marginTop: 20, marginBottom: 40 }}>
                 ¿Cuánto vale<br /><em>tu propiedad hoy?</em>
               </h2>
               <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 0 }}>
