@@ -24,16 +24,18 @@ const seq = (n: number, prefix: string, ext: string) =>
 
 export const PROPERTIES: Property[] = [
   {
+    // EB-TV2639 | RCV649563 | Fuente del Pescador 42, Lomas de Tecamachalco
     id: 'sc-r01', code: 'SC-R01',
     name: 'Casa Fuente del Pescador',
     loc: 'Lomas de Tecamachalco',
     tag: 'residencia', status: 'available',
-    img: p('sc-r01', 'tecamachalco_01.jpg'),
-    gallery: g('sc-r01', seq(19, 'tecamachalco', 'jpg')),
-    price: 16750000, br: 3, ba: 3, m2: 622, lot: 320, year: 2000,
-    view: 'Jardín', style: 'Clásico',
+    img: p('sc-r01', 'pescador_01.jpg'),
+    gallery: g('sc-r01', seq(20, 'pescador', 'jpg')),
+    price: 16530000, br: 3, ba: 3, m2: 622, lot: 339, year: 2000,
+    view: 'Jardín y chimenea', style: 'Clásico',
   },
   {
+    // Sin EB | Prolongación Vista Hermosa, Santa Fe (datos del reporte jun-2025)
     id: 'sc-r02', code: 'SC-R02',
     name: 'Departamento Vista Hermosa',
     loc: 'Santa Fe, Cuajimalpa',
@@ -49,6 +51,7 @@ export const PROPERTIES: Property[] = [
     view: 'Panorámica poniente', style: 'Contemporáneo',
   },
   {
+    // EB-SN1595 | RCV634971 | Fuente de las Águilas 16, Lomas de Tecamachalco
     id: 'sc-r03', code: 'SC-R03',
     name: 'Casa Fuente de las Águilas',
     loc: 'Lomas de Tecamachalco',
@@ -56,9 +59,10 @@ export const PROPERTIES: Property[] = [
     img: p('sc-r03', 'aguilas_01.jpg'),
     gallery: g('sc-r03', seq(16, 'aguilas', 'jpg')),
     price: 12350000, br: 3, ba: 3, m2: 481, lot: 0, year: 1997,
-    view: 'Jardín privado', style: 'Clásico',
+    view: 'Jardín y patio', style: 'Clásico',
   },
   {
+    // EB-VO6528 | RCV671160 | Bosque de Tabachines 152, Bosques de las Lomas
     id: 'sc-r04', code: 'SC-R04',
     name: 'Residencia Bosque de Tabachines',
     loc: 'Bosques de las Lomas',
@@ -69,6 +73,7 @@ export const PROPERTIES: Property[] = [
     view: 'Jardín y terraza', style: 'Moderno contemporáneo',
   },
   {
+    // EB-WJ2237 | RCV681793 | Bosque de Moras, Bosques de las Lomas
     id: 'sc-r05', code: 'SC-R05',
     name: 'Casa Bosque de Moras',
     loc: 'Bosques de las Lomas',
@@ -76,7 +81,7 @@ export const PROPERTIES: Property[] = [
     img: p('sc-r05', 'moras_01.png'),
     gallery: g('sc-r05', seq(27, 'moras', 'png')),
     price: 17500000, br: 3, ba: 3, m2: 450, lot: 597, year: 1991,
-    view: 'Jardín y terraza', style: 'Clásico contemporáneo',
+    view: 'Jardín y terraza amplia', style: 'Clásico contemporáneo',
   },
 ]
 
