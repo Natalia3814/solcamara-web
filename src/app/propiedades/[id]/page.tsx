@@ -16,8 +16,7 @@ export default function PropertyDetailPage() {
   const p = PROPERTIES.find(x => x.id === id) || PROPERTIES[0]
   const [activeImg, setActiveImg] = useState(0)
 
-  const mxnPrice = (p.price * 18.5 / 1_000_000).toFixed(2)
-  const pricePerM2 = Math.round(p.price / p.m2).toLocaleString()
+  const pricePerM2MXN = Math.round(p.price / p.m2).toLocaleString()
 
   return (
     <>
@@ -99,10 +98,10 @@ export default function PropertyDetailPage() {
             <aside style={{ position: 'sticky', top: 100, border: '1px solid var(--color-hairline)', padding: '32px 28px', background: 'var(--bg-2)' }}>
               <div className="kicker">Precio</div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 56, fontWeight: 300, lineHeight: 1, marginTop: 6, letterSpacing: '-0.02em' }}>
-                {fmtPrice(p.price)} <span style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--color-body)', verticalAlign: 'super' }}>USD</span>
+                {fmtPrice(p.price)}
               </div>
               <div className="small" style={{ marginTop: 6 }}>
-                ≈ ${mxnPrice}M MXN · ${pricePerM2} USD/m²
+                {pricePerM2MXN} MXN/m²
               </div>
               <hr style={{ border: 0, height: 1, background: 'var(--color-hairline)', margin: '24px 0' }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -129,7 +128,7 @@ export default function PropertyDetailPage() {
           <div className="grid-2" style={{ gap: 'clamp(40px, 6vw, 96px)', alignItems: 'start' }}>
             <div>
               <div className="divider-num"><span>01</span><span>La residencia</span></div>
-              <h2 className="h-2" style={{ marginTop: 24, marginBottom: 24 }}>
+              <h2 className="h-2" style={{ marginTop: 24, marginBottom: 48 }}>
                 Diseñada para vivirse, no <em>para fotografiarse.</em>
               </h2>
               <p className="body">
@@ -161,7 +160,7 @@ export default function PropertyDetailPage() {
         <div className="page wrap">
           <div className="plate" style={{ aspectRatio: '21/9' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.gallery[Math.min(3, p.gallery.length - 1)]} alt={p.name} />
+            <img src={p.img} alt={p.name} />
             <span className="caption">{p.code} · VISTA EXTERIOR</span>
           </div>
         </div>
@@ -191,7 +190,7 @@ export default function PropertyDetailPage() {
                       <div className="pcard-name">{q.name}</div>
                       <div className="pcard-loc">{q.loc}</div>
                     </div>
-                    <div className="pcard-price">{fmtPrice(q.price)} <span style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)' }}>USD</span></div>
+                    <div className="pcard-price">{fmtPrice(q.price)}</div>
                   </div>
                   <div className="pcard-row">
                     <span className="pcard-spec">{q.br} REC</span>

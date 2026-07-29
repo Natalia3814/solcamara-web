@@ -31,7 +31,7 @@ function PropertyCard({ p }: { p: Property }) {
             <div className="pcard-loc">{p.loc}</div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <div className="pcard-price">{fmtPrice(p.price)} <span style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)' }}>USD</span></div>
+            <div className="pcard-price">{fmtPrice(p.price)}</div>
           </div>
         </div>
         <div className="pcard-row">
@@ -46,10 +46,10 @@ function PropertyCard({ p }: { p: Property }) {
 }
 
 const PRICE_RANGES: Record<string, [number, number]> = {
-  r1: [1_000_000, 2_000_000],
-  r2: [2_000_000, 5_000_000],
-  r3: [5_000_000, 10_000_000],
-  r4: [10_000_000, 99_000_000],
+  r1: [0, 10_000_000],
+  r2: [10_000_000, 15_000_000],
+  r3: [15_000_000, 20_000_000],
+  r4: [20_000_000, 999_000_000],
 }
 
 const ZONES = ['Bosques de las Lomas', 'Lomas de Chapultepec', 'Interlomas', 'Lomas de Tecamachalco', 'Santa Fe']
@@ -102,7 +102,7 @@ export default function PropiedadesPage() {
               <div>
                 <div className="kicker" style={{ marginBottom: 8 }}>Precio</div>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  {[['all', 'Todos'], ['r1', '$1–$2M'], ['r2', '$2–$5M'], ['r3', '$5–$10M'], ['r4', '$10M+']].map(([id, label]) => (
+                  {[['all', 'Todos'], ['r1', 'Hasta $10M'], ['r2', '$10–15M'], ['r3', '$15–20M'], ['r4', '$20M+']].map(([id, label]) => (
                     <Pill key={id} active={range === id} onClick={() => setRange(id)}>{label}</Pill>
                   ))}
                 </div>
@@ -138,6 +138,30 @@ export default function PropiedadesPage() {
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* CTA — búscame lo que estás buscando */}
+      <section style={{ padding: 'clamp(64px, 8vw, 100px) 0', background: 'var(--bg-2)', borderTop: '1px solid var(--color-hairline)' }}>
+        <div className="page wrap">
+          <div style={{ maxWidth: 640 }}>
+            <div className="divider-num"><span>→</span><span>¿No encontraste lo que buscas?</span></div>
+            <h2 className="h-2" style={{ marginTop: 24, marginBottom: 24 }}>
+              Dime qué buscas.<br /><em>Lo encuentro yo.</em>
+            </h2>
+            <p className="body" style={{ maxWidth: '52ch' }}>
+              Tengo acceso a propiedades que no están en portales públicos — casas y departamentos en Bosques, Lomas, Interlomas y Santa Fe antes de que salgan al mercado. Cuéntame zona, presupuesto y lo que necesitas, y te presento opciones reales con la mejor negociación.
+            </p>
+            <div style={{ display: 'flex', gap: 12, marginTop: 36, flexWrap: 'wrap' }}>
+              <Link href="/contacto" className="btn">
+                Envíame lo que buscas <span className="arrow">→</span>
+              </Link>
+              <a href="https://wa.me/5215579254390?text=Hola Sol, estoy buscando una propiedad y quisiera platicar contigo"
+                target="_blank" rel="noreferrer" className="btn ghost">
+                Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

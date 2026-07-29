@@ -215,7 +215,7 @@ function Step3({ onBack, estimate, step1, step2 }: {
         </p>
         <div style={{ marginTop: 24, padding: 20, background: 'var(--bg-2)', border: '1px solid var(--color-hairline)' }}>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginBottom: 8 }}>TU ESTIMACIÓN PRELIMINAR</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 32 }}>{fmt(estimate.rangeMin)} – {fmt(estimate.rangeMax)} USD</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 32 }}>{fmt(estimate.midMXN * 0.88)} – {fmt(estimate.midMXN * 1.12)} MXN</div>
         </div>
       </div>
     )
@@ -226,18 +226,10 @@ function Step3({ onBack, estimate, step1, step2 }: {
       {/* Estimación en la parte superior del paso 3 */}
       <div style={{ background: 'var(--bg-2)', border: '1px solid var(--color-hairline)', padding: '24px 28px', marginBottom: 32 }}>
         <div className="kicker" style={{ marginBottom: 12 }}>Tu estimación preliminar</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-          <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--color-body)', marginBottom: 4, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Rango USD</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}>
-              {fmt(estimate.rangeMin)} – {fmt(estimate.rangeMax)}
-            </div>
-          </div>
-          <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--color-body)', marginBottom: 4, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Estimado MXN</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}>
-              {fmt(estimate.midMXN)}
-            </div>
+        <div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--color-body)', marginBottom: 4, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Rango estimado MXN</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}>
+            {fmt(estimate.midMXN * 0.88)} – {fmt(estimate.midMXN * 1.12)}
           </div>
         </div>
         <p style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--color-body)', marginTop: 12 }}>
@@ -418,8 +410,7 @@ export default function QuieroVenderPage() {
           {[
             ['¿Cuánto tiempo tarda en venderse una propiedad en el poniente?', 'En promedio, las propiedades bien valuadas y presentadas en Bosques, Lomas e Interlomas se venden en 60–120 días. Las mejor posicionadas pueden cerrar en menos de 30 días.'],
             ['¿Cuál es tu comisión?', 'La comisión estándar es del 3% + IVA del precio final de venta. Esta incluye valuación, fotografía profesional, difusión en todos los portales y acompañamiento completo hasta el cierre.'],
-            ['¿Tengo que firmar exclusiva?', 'Trabajo en exclusiva durante los primeros 90 días para garantizar la mejor estrategia de marketing. Después, evaluamos juntos cómo continuar.'],
-            ['¿Puedo vender aunque tenga hipoteca?', 'Sí. Es muy común. Con el proceso de venta correcto, la hipoteca se liquida al momento del cierre notarial con los recursos del comprador.'],
+            ['¿Tengo que firmar exclusiva?', 'Recomendable, pero no obligatorio. Trabajar en exclusiva los primeros 90 días concentra toda la estrategia en una sola dirección, lo que suele acelerar la venta y mejorar el precio final. También es posible trabajar sin exclusiva — lo platicamos y ajustamos el esquema a tu situación.'],
           ].map(([q, a], i) => (
             <FAQItem key={i} q={q} a={a} />
           ))}
