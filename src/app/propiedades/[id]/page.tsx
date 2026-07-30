@@ -125,12 +125,17 @@ export default function PropertyDetailPage() {
       {/* Story */}
       <section className="section">
         <div className="page wrap">
+          <div className="divider-num" style={{ marginBottom: 28 }}><span>01</span><span>La residencia</span></div>
+          <h2 style={{
+            fontFamily: 'var(--font-display)', fontWeight: 400,
+            fontSize: 'clamp(26px, 3.5vw, 44px)', lineHeight: 1.3,
+            letterSpacing: '-0.012em', color: 'var(--color-ink)',
+            marginBottom: 48,
+          }}>
+            Diseñada para vivirse, no <em>para fotografiarse.</em>
+          </h2>
           <div className="grid-2" style={{ gap: 'clamp(40px, 6vw, 96px)', alignItems: 'start' }}>
             <div>
-              <div className="divider-num"><span>01</span><span>La residencia</span></div>
-              <h2 className="h-2" style={{ marginTop: 24, marginBottom: 48 }}>
-                Diseñada para vivirse, no <em>para fotografiarse.</em>
-              </h2>
               <p className="body">
                 {p.br} habitaciones, {p.ba} baños, y una distribución que desaparece las divisiones — la cocina, el comedor y la sala se viven como una sola habitación de día. Vista a {p.view.toLowerCase()}.
               </p>
@@ -161,7 +166,7 @@ export default function PropertyDetailPage() {
           <div className="plate" style={{ aspectRatio: '21/9' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.img} alt={p.name} />
-            <span className="caption">{p.code} · VISTA EXTERIOR</span>
+            <span className="caption">{p.code} · {p.view.toUpperCase()}</span>
           </div>
         </div>
       </section>

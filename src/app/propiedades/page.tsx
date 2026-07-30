@@ -146,7 +146,12 @@ export default function PropiedadesPage() {
         <div className="page wrap">
           <div style={{ maxWidth: 640 }}>
             <div className="divider-num"><span>→</span><span>¿No encontraste lo que buscas?</span></div>
-            <h2 className="h-2" style={{ marginTop: 24, marginBottom: 24 }}>
+            <h2 style={{
+              fontFamily: 'var(--font-display)', fontWeight: 400,
+              fontSize: 'clamp(26px, 3.5vw, 44px)', lineHeight: 1.3,
+              letterSpacing: '-0.012em', color: 'var(--color-ink)',
+              marginTop: 24, marginBottom: 48,
+            }}>
               Dime qué buscas.<br /><em>Lo encuentro yo.</em>
             </h2>
             <p className="body" style={{ maxWidth: '52ch' }}>
